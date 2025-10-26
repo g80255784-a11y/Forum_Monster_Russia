@@ -116,7 +116,7 @@
         /* Admin Panel (скрыт по умолчанию) */
         .admin-panel {
             display: none;
-            max-width: 900px;
+            max-width: 600px;
             margin: 50px auto;
             padding: 0 20px;
         }
@@ -128,31 +128,34 @@
             margin-bottom: 30px;
         }
 
-        .panel-grid {
+        .menu-container {
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 1px;
         }
 
-        .panel-item {
+        .menu-item {
             background: rgba(255, 255, 255, 0.1);
             padding: 25px;
-            border-radius: 10px;
             text-align: center;
             border: 2px solid #4ecdc4;
             cursor: pointer;
-            transition: transform 0.3s ease;
-            min-width: 200px;
+            transition: background 0.3s ease;
         }
 
-        .panel-item:hover {
-            transform: translateY(-5px);
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.2);
         }
 
-        .panel-item h3 {
+        .menu-item h3 {
             color: #4ecdc4;
             margin-bottom: 10px;
+        }
+
+        .separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4ecdc4, transparent);
+            margin: 5px 0;
         }
 
         /* Login Modal */
@@ -252,16 +255,18 @@
     <!-- Admin Panel -->
     <div class="admin-panel" id="adminPanel">
         <h2 class="panel-title">Выберите пункт</h2>
-        <div class="panel-grid">
-            <div class="panel-item" onclick="openSection('complaints')">
+        <div class="menu-container">
+            <div class="menu-item" onclick="openSection('complaints')">
                 <h3>Жалобы</h3>
                 <p>Просмотр и обработка жалоб игроков</p>
             </div>
-            <div class="panel-item" onclick="openSection('organizations')">
+            <div class="separator"></div>
+            <div class="menu-item" onclick="openSection('organizations')">
                 <h3>Гос организации</h3>
                 <p>Управление государственными организациями</p>
             </div>
-            <div class="panel-item" onclick="openSection('adminRequests')">
+            <div class="separator"></div>
+            <div class="menu-item" onclick="openSection('adminRequests')">
                 <h3>Заявки на админа</h3>
                 <p>Рассмотрение заявок на администратора</p>
             </div>
