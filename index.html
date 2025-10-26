@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форум MONSTER RUSSIA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff6b6b;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .forum-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .auth-btn {
+            background: #4ecdc4;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            background: #45b7aa;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .server-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #4ecdc4;
+        }
+
+        .server-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #4ecdc4;
+        }
+
+        .server-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .server-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Admin Panel (скрыт по умолчанию) */
+        .admin-panel {
+            display: none;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .panel-title {
+            font-size: 2rem;
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .panel-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #4ecdc4;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .panel-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .panel-item h3 {
+            color: #4ecdc4;
+            margin-bottom: 10px;
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #ff6b6b;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .modal-title {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #4ecdc4;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            background: #4ecdc4;
+            color: white;
+        }
+
+        .close-btn {
+            background: #666;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <img src="1761483319873.png" alt="MONSTER RUSSIA" class="logo" onerror="this.style.display='none'">
+            <div class="forum-title">Форум MONSTER RUSSIA</div>
+        </div>
+        <div class="auth-buttons">
+            <button class="auth-btn" onclick="openLoginModal()">Войти</button>
+            <button class="auth-btn" onclick="openLoginModal()">Зарегистрироваться</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="welcome-section">
+            <h1 class="welcome-title">Добро пожаловать на форум</h1>
+            <p>Присоединяйтесь к сообществу игроков MONSTER RUSSIA</p>
+        </div>
+        
+        <div class="server-section">
+            <h2 class="server-title">Сервер: Сургут</h2>
+            <button class="server-btn" onclick="enterServer()">Войти на сервер</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <h2 class="panel-title">Панель управления сервером</h2>
+        <div class="panel-grid">
+            <div class="panel-item" onclick="openSection('complaints')">
+                <h3>Жалобы</h3>
+                <p>Просмотр и обработка жалоб игроков</p>
+            </div>
+            <div class="panel-item" onclick="openSection('organizations')">
+                <h3>Гос организации</h3>
+                <p>Управление государственными организациями</p>
+            </div>
+            <div class="panel-item" onclick="openSection('adminRequests')">
+                <h3>Заявки на админа</h3>
+                <p>Рассмотрение заявок на администратора</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Вход в систему</h2>
+            <div class="form-group">
+                <input type="text" placeholder="Логин" id="username">
+            </div>
+            <div class="form-group">
+                <input type="password" placeholder="Пароль" id="password">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn login-btn" onclick="login()">Войти</button>
+                <button class="modal-btn close-btn" onclick="closeLoginModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Функции для модального окна
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                alert('Вход выполнен успешно!');
+                closeLoginModal();
+            } else {
+                alert('Пожалуйста, заполните все поля');
+            }
+        }
+
+        // Вход на сервер
+        function enterServer() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+
+        // Открытие разделов
+        function openSection(section) {
+            alert('Открывается раздел: ' + section);
+            // Здесь можно добавить логику для каждого раздела
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                closeLoginModal();
+            }
+        }
+    </script>
+</body>
+</html>
